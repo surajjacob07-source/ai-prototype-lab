@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI PM Job Fit Scorer</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; margin: 0; background: #0f172a; color: #e2e8f0; }
+    .wrap { max-width: 900px; margin: 0 auto; padding: 32px 20px 60px; }
+    h1 { margin-bottom: 8px; }
+    p { color: #cbd5e1; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .card { background: #111827; border: 1px solid #334155; border-radius: 16px; padding: 16px; }
+    textarea, input { width: 100%; box-sizing: border-box; margin-top: 8px; border-radius: 10px; border: 1px solid #475569; background: #020617; color: #e2e8f0; padding: 12px; }
+    button { margin-top: 12px; background: #38bdf8; color: #082f49; border: 0; border-radius: 999px; padding: 12px 18px; font-weight: 700; cursor: pointer; }
+    .score { font-size: 48px; font-weight: 800; margin: 12px 0; }
+    ul { padding-left: 20px; }
+    @media (max-width: 700px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>AI PM Job Fit Scorer</h1>
+    <p>A tiny prototype that scores how well a job post matches an AI product manager profile.</p>
+
+    <div class="grid">
+      <div class="card">
+        <label><strong>Your profile keywords</strong></label>
+        <textarea id="profile" rows="8">AI product management, applied AI, product strategy, experimentation, metrics, platform thinking, cross-functional leadership</textarea>
+
+        <label><strong>Job description</strong></label>
+        <textarea id="job" rows="12">We are hiring a Product Manager, Applied AI to define enterprise AI workflows, partner with engineering, measure product outcomes, and scale adoption across customer teams.</textarea>
+
+        <button onclick="scoreFit()">Score fit</button>
+      </div>
+
+      <div class="card">
+        <div><strong>Fit score</strong></div>
+        <div id="score" class="score">--</div>
+        <div id="summary">Paste a role description and hit score.</div>
+        <h3>Matched signals</h3>
+        <ul id="matches"></ul>
+        <h3>Missing signals</h3>
+        <ul id="gaps"></ul>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function tokenize(text) {
+      return text.toLowerCase().split(/[^a-z0-9+]+/).filter(Boolean);
+    }
+
+    function scoreFit() {
+      const profileTokens = [...new Set(tokenize(document.getElementById('profile').value))];
+      const jobTokens = new Set(tokenize(document.getElementById('job').value));
+      const matches = profileTokens.filter(token => jobTokens.has(token));
+      const gaps = profileTokens.filter(token => !jobTokens.has(token));
+      const score = profileTokens.length ? Math.round((matches.length / profileTokens.length) * 100) : 0;
+
+      document.getElementById('score').textContent = `${score}%`;
+      document.getElementById('summary').textContent = score >= 70
+        ? 'Strong fit. This role likely matches your AI PM narrative.'
+        : score >= 40
+          ? 'Decent fit. Tailoring your story could improve the match.'
+          : 'Weak fit. Probably not the best use of an application slot.';
+
+      renderList('matches', matches.slice(0, 8), 'No strong overlaps yet.');
+      renderList('gaps', gaps.slice(0, 8), 'No obvious gaps. Neat.');
+    }
+
+    function renderList(id, items, emptyText) {
+      const list = document.getElementById(id);
+      list.innerHTML = '';
+      if (!items.length) {
+        const li = document.createElement('li');
+        li.textContent = emptyText;
+        list.appendChild(li);
+        return;
+      }
+      items.forEach(item => {
+        const li = document.createElement('li');
+        li.textContent = item;
+        list.appendChild(li);
+      });
+    }
+  </script>
+</body>
+</html>

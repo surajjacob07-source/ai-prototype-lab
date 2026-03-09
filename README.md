@@ -20,3 +20,4 @@ This repo shows the builder side of product management: fast prototypes, experim
 ## Starter prototypes
 - Prompt evaluator for support reply quality
 - JTBD-based AI feature idea generator
+- AI PM Job Fit Scorer (browser prototype)

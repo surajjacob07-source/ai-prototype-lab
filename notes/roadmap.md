@@ -1,9 +1,9 @@
 # Prototype Roadmap
 
 ## Near term
-- Add one runnable prototype with a simple CLI or web interface
+- Add screenshots / demos for the Job Fit Scorer prototype
 - Document evaluation criteria for each experiment
-- Add screenshots / demos where useful
+- Add one more runnable prototype with a simple CLI or web interface
 
 ## Medium term
 - Convert strongest prototypes into polished mini case studies
